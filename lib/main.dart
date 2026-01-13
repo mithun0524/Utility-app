@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/logger.dart';
 import 'core/services/isar_service.dart';
+import 'core/services/firebase_service.dart';
+import 'core/services/firebase_messaging_service.dart';
+import 'core/services/firebase_analytics_service.dart';
 import 'features/home/presentation/pages/home_page.dart';
 import 'features/utilities/presentation/pages/utilities_page.dart';
 import 'features/insights/presentation/pages/insights_page.dart';
@@ -11,7 +14,23 @@ import 'features/profile/presentation/pages/profile_page.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Initialize Isar database (MUST be first before any data operations)
+  // Initialize Firebase (graceful degradation if not configured)
+  try {
+    final firebaseInitialized = await FirebaseService().initialize();
+    
+    if (firebaseInitialized) {
+      // Initialize Firebase Cloud Messaging
+      await FirebaseMessagingService().initialize();
+      
+      // Initialize Firebase Analytics
+      await FirebaseAnalyticsService().initialize();
+      await FirebaseAnalyticsService().logAppOpened();
+    }
+  } catch (e) {
+    Logger.warning('Firebase initialization skipped: $e', tag: 'MAIN');
+  }
+  
+  // Initialize Isar database (MUST be after Firebase, before app starts)
   try {
     await IsarService().initialize();
     Logger.info('✅ Isar database initialized', tag: 'MAIN');

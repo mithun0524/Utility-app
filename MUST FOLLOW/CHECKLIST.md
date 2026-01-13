@@ -194,26 +194,38 @@
 
 ---
 
-## Phase 5: Backend Integration (TODO)
+## Phase 5: Backend Integration (IN PROGRESS - 33% COMPLETE)
 
-### Supabase Setup
-- [ ] Create free tier account
-- [ ] Setup PostgreSQL schema
-- [ ] Setup authentication
-- [ ] Setup storage buckets
-- [ ] Configure RLS policies
+### Firebase Integration (COMPLETED ✅)
+- [x] Create Firebase service classes (graceful degradation if not configured)
+- [x] Initialize Firebase Core in main.dart
+- [x] Setup Cloud Messaging service (FCM with notification permissions)
+- [x] Setup Analytics service (privacy-first, can be disabled)
+- [x] Create Riverpod providers for Firebase services
+- [x] Notification handler with routing to features
+- [x] Zero compilation errors verified
+- [ ] Add Firebase config files (google-services.json, GoogleService-Info.plist)
+- [ ] Run `flutterfire configure` to generate firebase_options.dart
+- [ ] Test push notifications on physical device
 
-### Firebase Integration
-- [ ] Initialize Firebase
-- [ ] Setup Cloud Messaging
-- [ ] Setup Analytics
-- [ ] Test notifications
+### Supabase Setup (TODO)
+- [ ] Add supabase_flutter package to pubspec.yaml
+- [ ] Create free tier account at https://supabase.com
+- [ ] Setup PostgreSQL schema (expenses, tasks, notes, reminders, vault tables)
+- [ ] Setup authentication (email/password, Google, Apple)
+- [ ] Setup storage buckets (for vault documents, note voice files)
+- [ ] Configure RLS (Row Level Security) policies
+- [ ] Create Supabase service class
+- [ ] Create API providers for CRUD operations
 
-### API Integration
-- [ ] Create API service classes
-- [ ] Implement auth flow
-- [ ] Implement data sync
-- [ ] Error handling
+### API Integration (TODO)
+- [ ] Create API service base class (error handling, retries)
+- [ ] Implement auth flow (login, register, logout, token refresh)
+- [ ] Implement data sync (expenses, tasks, notes, reminders, vault)
+- [ ] Activate SyncQueueManager for background sync
+- [ ] Handle network connectivity changes
+- [ ] Conflict resolution for offline changes
+- [ ] Test sync with multiple devices
 
 ---
 
